@@ -1,0 +1,250 @@
+/* DCF 시나리오 비교표 스타일 */
+
+/* 로딩 상태 */
+.dcs-loading {
+  padding: 24px 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 테이블 래퍼 — 모바일 가로 스크롤 */
+.dcs-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--vt-radius, 7px);
+}
+
+/* 시나리오 비교 테이블 */
+.dcs-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-2);
+}
+
+.dcs-table th,
+.dcs-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dcs-table thead th {
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* 행 헤더 — 왼쪽 고정 */
+.dcs-table .dcs-row-head,
+.dcs-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  font-weight: 500;
+  color: var(--color-text-2);
+  min-width: 140px;
+}
+
+.dcs-table thead .dcs-row-head {
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+  font-weight: 700;
+}
+
+/* 시나리오 열 너비 균등 */
+.dcs-table .dcs-col {
+  width: 20%;
+  min-width: 110px;
+}
+
+/* 시나리오별 헤더 색조 */
+.dcs-table .dcs-col-conservative {
+  color: color-mix(in srgb, var(--color-primary) 70%, var(--color-muted));
+}
+.dcs-table .dcs-col-base {
+  color: var(--color-primary);
+}
+.dcs-table .dcs-col-optimistic {
+  color: color-mix(in srgb, var(--color-success, #22c55e) 80%, var(--color-primary));
+}
+
+/* 숫자 셀 */
+.dcs-table .dcs-num {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* 적정주가 행 */
+.dcs-table .dcs-row-price th,
+.dcs-table .dcs-row-price td {
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+  font-weight: 700;
+  font-size: 14px;
+  border-top: 1px solid var(--color-border);
+}
+.dcs-table .dcs-row-price td.dcs-price-cell {
+  color: var(--color-primary);
+}
+
+/* 상승여력 행 */
+.dcs-table .dcs-row-upside th,
+.dcs-table .dcs-row-upside td {
+  font-weight: 600;
+}
+
+/* 기준가 표시 */
+.dcs-base-price {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* 상승여력 색상 */
+.dcs-positive { color: var(--color-success, #22c55e); }
+.dcs-negative { color: var(--color-danger, #ef4444); }
+
+/* 경고·없음 */
+.dcs-warn {
+  color: var(--color-warning, #f59e0b);
+  font-size: 12px;
+}
+.dcs-muted {
+  color: var(--color-muted);
+}
+
+/* 저장 버튼 행 */
+.dcs-table .dcs-row-save th,
+.dcs-table .dcs-row-save td {
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--color-surface-2) 30%, var(--color-surface));
+  padding-block: 10px;
+}
+.dcs-save-label {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.dcs-save-cell {
+  text-align: center;
+}
+.dcs-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.dcs-save-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.dcs-save-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dcs-save-btn.dcs-save-saving {
+  color: var(--color-muted);
+}
+.dcs-save-btn.dcs-save-saved {
+  border-color: var(--color-success, #22c55e);
+  color: var(--color-success, #22c55e);
+  background: color-mix(in srgb, var(--color-success, #22c55e) 8%, var(--color-surface));
+}
+.dcs-save-btn.dcs-save-error {
+  border-color: var(--color-danger, #ef4444);
+  color: var(--color-danger, #ef4444);
+  background: color-mix(in srgb, var(--color-danger, #ef4444) 8%, var(--color-surface));
+}
+
+/* 저장 힌트 (WACC 경고) */
+.dcs-save-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--color-warning, #f59e0b);
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* 마지막 행 하단 보더 제거 */
+.dcs-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* ── 모바일 ── */
+@media (max-width: 640px) {
+  .dcs-table {
+    min-width: 420px;
+    font-size: 12px;
+  }
+  .dcs-table th,
+  .dcs-table td {
+    padding: 8px 10px;
+  }
+  .dcs-table tbody th {
+    min-width: 120px;
+  }
+  .dcs-table .dcs-row-price th,
+  .dcs-table .dcs-row-price td {
+    font-size: 13px;
+  }
+  .dcs-save-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+/* ── 인쇄 ── */
+@media print {
+  .dcs-table-wrap {
+    overflow: visible;
+    border-color: #aeb9cc;
+  }
+  .dcs-table {
+    min-width: 0;
+  }
+  .dcs-table th,
+  .dcs-table td {
+    padding: 5px 8px;
+    white-space: normal;
+    border-color: #cbd2df;
+    color: #172033 !important;
+  }
+  .dcs-table .dcs-row-head,
+  .dcs-table tbody th {
+    position: static;
+    background: white !important;
+  }
+  .dcs-table thead th {
+    background: #f0f3f8 !important;
+  }
+  .dcs-table .dcs-row-price td,
+  .dcs-table .dcs-row-price th {
+    background: #f7f9fc !important;
+  }
+  /* 저장 버튼 행은 인쇄에서 숨김 */
+  .dcs-table .dcs-row-save {
+    display: none;
+  }
+}

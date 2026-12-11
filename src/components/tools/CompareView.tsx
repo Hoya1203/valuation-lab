@@ -90,7 +90,7 @@ export function CompareView({ company, year }: Props) {
         <div className="vt-panel-head vt-compare-head">
           <div>
             <h2 id={`${id}-heading`}>{mode === 'sector' ? '동종업종 비교' : '종목 다중 비교'}</h2>
-            <p>{mode === 'sector' ? `${company.name} · ${company.sector} · ` : ''}{year.year}년 기준 · 교육용 샘플 데이터</p>
+            <p>{mode === 'sector' ? `${company.name} · ${company.sector} · ` : ''}{year.year}년 기준 · 학습용 정리 데이터</p>
           </div>
           <div className="vt-segment vt-no-print" role="group" aria-label="비교 방식">
             {modes.map(item => (
@@ -129,7 +129,7 @@ export function CompareView({ company, year }: Props) {
             </div>
             <div className="vt-table-wrap" role="region" aria-labelledby={`${id}-heading`} tabIndex={0}>
               <table className="vt-table vt-compare" data-export="compare">
-                <caption className="vt-sr-only">{year.year}년 {mode === 'sector' ? `${company.name} 동종업종 비교` : '종목 다중 비교'} · 교육용 샘플 데이터</caption>
+                <caption className="vt-sr-only">{year.year}년 {mode === 'sector' ? `${company.name} 동종업종 비교` : '종목 다중 비교'} · 학습용 정리 데이터</caption>
                 <thead>
                   <tr>
                     <th scope="col" aria-sort={sort?.key === 'name' ? sort.direction : undefined}>

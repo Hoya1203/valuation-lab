@@ -1,5 +1,5 @@
 import sampleCompanies from './companies.json'
-// 교육용 샘플 데이터 — 실제 시세·재무 데이터가 아닙니다
+// 2021~2025 연결 재무 데이터(S&P Global 집계)와 연말 종가. 업종 비교군(benchmarks)은 가상 데이터입니다.
 export interface FinancialYear {
   year: number;
   revenue: number;         // 억원
@@ -46,8 +46,8 @@ export const metricDefs = [
   {key: 'psr', label: 'PSR', unit: '배', description: '주가매출비율 = 시가총액 ÷ 연간 매출액'},
   {key: 'ev', label: 'EV/EBITDA', unit: '배', description: '기업가치(시가총액 + 이자부채 − 현금성자산)를 영업이익과 감가상각비의 합으로 나눈 값입니다.'},
   {key: 'yield', label: '배당수익률', unit: '%', description: '연간 주당배당금 ÷ 기준 주가 × 100'},
-  {key: 'roe', label: 'ROE', unit: '%', description: '자기자본이익률입니다. 해당 연도의 교육용 재무 데이터에 포함된 ROE를 사용합니다.'},
-  {key: 'debt', label: '부채비율', unit: '%', description: '부채총계 ÷ 자기자본 × 100. 해당 연도의 샘플 부채비율입니다.'},
+  {key: 'roe', label: 'ROE', unit: '%', description: '자기자본이익률입니다. 지배주주 순이익 ÷ 평균 지배주주지분 × 100 (2021년은 기말 지분 기준).'},
+  {key: 'debt', label: '부채비율', unit: '%', description: '부채총계 ÷ 자기자본 × 100. 해당 연도 연결 기준입니다.'},
 ] as const
 
 type Values = Record<(typeof metricDefs)[number]['key'], number | null>
@@ -56,7 +56,7 @@ export function metrics(company: Company, y: FinancialYear): Values {
   const cap = y.price * y.shares / 1e8
   return {
     per: ratio(y.price, y.eps), pbr: ratio(y.price, y.bps), psr: ratio(cap, y.revenue),
-    ev: company.id === 'kb' ? null : ratio(cap + y.debt - y.cash, y.operatingProfit + y.depreciation),
+    ev: company.id === 'kb' || company.id === 'hyundai' ? null : ratio(cap + y.debt - y.cash, y.operatingProfit + y.depreciation),
     yield: ratio(y.dps * 100, y.price), roe: y.roe, debt: y.debtRatio,
   }
 }
@@ -76,7 +76,7 @@ export function peers(company: Company, year: FinancialYear) {
     values: Object.fromEntries(metricDefs.map(({key}, index) => {
       const value = base[index]
       const multiple = [.84, 1.04, 1.12][(i + index) % 3]
-      const yearFactor = 1 + (2024 - year.year) * (index % 2 ? -.014 : .026)
+      const yearFactor = 1 + (2025 - year.year) * (index % 2 ? -.014 : .026)
       return [key, value == null ? null : Number((value * multiple * yearFactor).toFixed(2))]
     })) as Values,
   }))

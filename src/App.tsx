@@ -19,7 +19,7 @@ import './styles/responsive.css'
 export default function App() {
   const [view,setView] = useState<View>('overview')
   const [id,setId] = usePreference('current-company',companies[0].id)
-  const [period,setPeriod] = usePreference('current-year',2024)
+  const [period,setPeriod] = usePreference('current-year',2025)
   const [dark,setDark] = usePreference('dark-mode',false)
   const [dialog,setDialog] = useState<{title:string;body:string}|null>(null)
   const [toast,setToast] = useState('')
@@ -27,10 +27,11 @@ export default function App() {
   const year = company.years.find(y=>y.year===period)||company.years[company.years.length-1]
   const info = (title:string,body:string) => setDialog({title,body})
   const help = () => info('데이터 이용 안내',
-    '이 대시보드의 모든 수치는 교육용 샘플 데이터입니다. 실제 공시 재무제표나 실시간 주가가 아닙니다.\n\n'+
-    '분석 범위: 삼성전자 · 현대차 · KB금융 · 네이버 · 셀트리온의 2020~2024년 연간 재무 데이터입니다. 기준 연도를 변경하면 지표, 기업 비교 및 DCF 기준값이 함께 바뀝니다.\n\n'+
+    '재무 수치는 S&P Global 집계(StockAnalysis.com) 연결 기준이며, 연말 주가는 네이버증권 종가(수정주가)입니다. 업종 비교군은 가상 데이터입니다. 학습용 정리본으로, 투자 판단의 근거가 아닙니다.\n\n'+
+    '분석 범위: 삼성전자 · 현대차 · KB금융 · 네이버 · 셀트리온의 2021~2025년 연간 재무 데이터입니다. 기준 연도를 변경하면 지표, 기업 비교 및 DCF 기준값이 함께 바뀝니다.\n\n'+
+    '시가총액은 연말 종가 × 발행주식수(삼성전자·현대차는 우선주 포함)로 단순 계산한 값입니다. 셀트리온 주당 수치는 이후 무상증자 조정을 되돌려 실제 종가와 맞췄습니다.\n\n'+
     '업종 평균: 선택한 회사를 제외한 가상 동종기업 3개의 유효값을 단순평균합니다. 금액 단위는 1조 원 = 10,000억 원입니다.\n\n'+
-    '기준 주가는 선택 연도의 샘플 가격이며, DCF 결과는 입력한 가정에 따른 추정치입니다.')
+    '기준 주가는 선택 연도 마지막 거래일 종가이며, DCF 결과는 입력한 가정에 따른 추정치입니다. DCF의 현금흐름은 영업활동현금흐름에서 설비투자를 뺀 FCF로 단순화했습니다.')
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark])
   useEffect(()=>{document.title=`${{overview:'재무 대시보드',dcf:'DCF 계산기',compare:'기업 비교'}[view]} | 밸류에이션 랩`},[view])
   useEffect(()=>{
@@ -56,7 +57,7 @@ export default function App() {
       </>:view==='dcf'?<DcfView key={company.id} company={company} year={year}/>
         :<CompareView company={company} year={year}/>}
       <footer className="app-footer"><span><Icon name="flask" size={15}/>밸류에이션 랩</span>
-        <span>교육용 샘플 데이터 <i/> 2020–2024 연간 재무 데이터</span></footer>
+        <span>학습용 정리 데이터 <i/> 2021–2025 연간 재무 데이터</span></footer>
     </main>
     {dialog&&<InfoDialog {...dialog} onClose={()=>setDialog(null)}/>}
     {toast&&<div className="toast" role="status"><Icon name="info" size={16}/>{toast}</div>}

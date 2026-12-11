@@ -116,7 +116,7 @@ export function DcfScenarios({ company, year, currentAssumptions }: Props) {
         <div className="dcs-table-wrap" role="region" aria-labelledby="dcs-heading" tabIndex={0}>
           <table className="dcs-table">
             <caption className="vt-sr-only">
-              {company.name} {year.year}년 DCF 시나리오 비교 · 교육용 샘플 데이터
+              {company.name} {year.year}년 DCF 시나리오 비교 · 학습용 정리 데이터
             </caption>
             <thead>
               <tr>

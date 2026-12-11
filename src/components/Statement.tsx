@@ -41,7 +41,7 @@ export function Statement({company,year}:{company:Company;year:FinancialYear}) {
         </td>)}</tr>)}</tbody>
     </table></div>
     <div className="table-footnote"><Icon name="info" size={13}/>
-      교육용 샘플 데이터 · 기준 주가는 각 연도 말의 샘플 가격입니다.</div>
+      연결 재무 데이터(S&P Global 집계) · 기준 주가는 각 연도 마지막 거래일 종가(수정주가)입니다.</div>
   </section>
 }
 export function HealthPanel({company,year,onInfo}: {

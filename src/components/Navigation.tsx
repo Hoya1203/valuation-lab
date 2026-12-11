@@ -20,7 +20,7 @@ export function Header({ view, onView, dark, onTheme, onHelp }: {
         className={view === s.id ? 'nav-active' : ''} aria-current={view === s.id ? 'page' : undefined}>
         <Icon name={s.icon} size={16}/>{s.title}</button>)}
     </nav>
-    <div className="header-actions"><span className="sample-label"><i/>교육용 샘플 데이터</span>
+    <div className="header-actions"><span className="sample-label"><i/>학습용 정리 데이터</span>
       <span className="header-line"/>
       <button className="header-icon" title={dark ? '라이트 모드' : '다크 모드'}
         aria-label={dark ? '라이트 모드로 전환' : '다크 모드로 전환'} onClick={onTheme}>

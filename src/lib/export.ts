@@ -3,7 +3,7 @@ export function exportTable(company:string,year:number,title:string):boolean {
   if (!table) return false
   const quote = (s:string) => `"${s.replace(/"/g,'""')}"`
   const lines = [
-    ['밸류에이션 랩',title,'교육용 샘플 데이터'],
+    ['밸류에이션 랩',title,'학습용 정리 데이터'],
     ['분석 종목',company,'기준 연도',String(year)],
     ...Array.from(table.rows, row=>Array.from(row.cells, cell=>cell.innerText.replace(/\s*\n\s*/g,' ').trim())),
   ]

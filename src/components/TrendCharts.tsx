@@ -38,14 +38,14 @@ export function TrendCharts({company,year,dark}: {company:Company;year:Financial
       <div className="chart-heading"><div className="title-group"><span className="chart-icon">
         <Icon name={percent?'arrow':'compare'} size={17}/></span>
         <h2>{percent?'수익성 지표 추이':'매출 · 영업이익 추이'}</h2></div>
-        <span className="range-label">2020 — 2024</span></div>
+        <span className="range-label">2021 — 2025</span></div>
       <div className="chart-subhead"><div className="legend">
         <span><i className={percent?'line-key':'bar-key'} style={{background:colors.blue}}/>
           {percent?'ROE':company.name === 'KB금융'?'영업수익':'매출액'}</span>
         <span><i className={percent?'line-key':'bar-key'} style={{background:percent?colors.green:colors.light}}/>
           {percent?'영업이익률':'영업이익'}</span>
         </div><span className="axis-unit">단위: {percent?'%':'조 원'}</span></div>
-      <div className="chart-canvas" role="img" aria-label={`${company.name} 2020년부터 2024년 ${percent?'ROE와 영업이익률':'매출액과 영업이익'} 차트`}>
+      <div className="chart-canvas" role="img" aria-label={`${company.name} 2021년부터 2025년 ${percent?'ROE와 영업이익률':'매출액과 영업이익'} 차트`}>
         <ResponsiveContainer width="100%" height="100%" debounce={40}>
           {percent ? <LineChart data={data} margin={{top:12,right:15,bottom:0,left:0}}>
             <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="3 4"/>
